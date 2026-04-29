@@ -1,8 +1,9 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { signUp } from "@/services/auth.service"
+import { signIn, signUp } from "@/services/auth.service"
 import { useState } from "react"
+import Link from "next/link"
 
 export default function RegisterPage() {
     const [email, setEmail] = useState("")
@@ -12,7 +13,7 @@ export default function RegisterPage() {
     const handleSubmit = async () =>{
       try {
         await signUp(email, password);
-        alert(" Registration successful! Please login.")
+        alert("Registratsiya muvaffaqiyatli amalga oshirildi! Iltimos, emailingizga kelgan xabarni tasdiqlab login.")
         router.push("/login")
       }catch(e: any){
         alert(e.message);
@@ -45,9 +46,9 @@ export default function RegisterPage() {
           </button>
           <p className="mt-4 text-center">
             Already have an account?{" "}
-            <a href="/login" className="text-blue-500">
+            <Link href="/login" className="text-blue-500">
               Login
-            </a>
+            </Link>
           </p>
         </div>
     )

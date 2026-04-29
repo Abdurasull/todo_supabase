@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "@/services/auth.service";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -44,7 +45,7 @@ export default function LoginPage() {
       >
         Login
       </button>
-      <p className="mt-4">Don't have an account? <a href="/register" className="text-blue-500">Sign Up</a></p>
+      <p className="mt-4">Don't have an account? <Link href="/register" className="text-blue-500">Sign Up</Link></p>
     </div>
   );
 }
