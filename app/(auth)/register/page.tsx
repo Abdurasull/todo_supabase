@@ -1,0 +1,54 @@
+"use client"
+
+import { useRouter } from "next/navigation"
+import { signUp } from "@/services/auth.service"
+import { useState } from "react"
+
+export default function RegisterPage() {
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+    const router = useRouter();
+
+    const handleSubmit = async () =>{
+      try {
+        await signUp(email, password);
+        alert(" Registration successful! Please login.")
+        router.push("/login")
+      }catch(e: any){
+        alert(e.message);
+        return;
+      }
+    }
+
+    return (
+         <div className="p-10 max-w-md mx-auto">
+          <h1 className="text-2xl font-bold">Register</h1>
+
+          <input
+            className="border p-2 w-full mt-4"
+            placeholder="Email"
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <input
+            className="border p-2 w-full mt-2"
+            type="password"
+            placeholder="Password"
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <button
+            onClick={handleSubmit}
+            className="bg-blue-500 text-white w-full mt-4 p-2"
+          >
+            Register
+          </button>
+          <p className="mt-4 text-center">
+            Already have an account?{" "}
+            <a href="/login" className="text-blue-500">
+              Login
+            </a>
+          </p>
+        </div>
+    )
+}
