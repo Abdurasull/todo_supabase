@@ -7,10 +7,13 @@ import {
   updateTodo,
 } from "@/services/todo.service";
 import { signOut } from "@/services/auth.service";
+import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
   const [todos, setTodos] = useState<any[]>([]);
   const [title, setTitle] = useState("");
+
+  const router = useRouter();
 
   useEffect(() => {
     getTodos().then((res) => setTodos(res.data || []));
@@ -42,7 +45,7 @@ export default function Dashboard() {
 
   const handleLogout = async () => {
     await signOut();
-    window.location.href = "/login";
+    router.push("/login");
   } 
 
   return (
